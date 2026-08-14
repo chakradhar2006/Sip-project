@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Loan Approval Intelligence</title>
+<meta name="description" content="An ML-powered loan approval classifier with explainable AI agent. Enter applicant details to get an instant credit risk assessment backed by logistic regression, random forest, and gradient boosting models." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient background orbs -->
+<div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+<div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+<div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+<header class="top" role="banner">
+  <div class="wrap top-inner">
+    <div class="brand" aria-label="Ledger home">
+      <div class="brand-mark" aria-hidden="true">L</div>
+      <span class="brand-name">Ledger</span>
+      <span class="brand-pill">Beta</span>
+    </div>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#console" id="nav-application">Application</a>
+      <a href="#agent" id="nav-agent">Ask the Agent</a>
+      <a href="#about" id="nav-about">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-labelledby="hero-headline">
+    <div class="wrap">
+      <p class="eyebrow">Applied ML &mdash; Credit Risk</p>
+      <h1 class="headline" id="hero-headline">Loan approval, <em>read</em><br>like a ledger.</h1>
+      <p class="hero-sub">A classification model trained on applicant income, credit history and loan terms &mdash; wrapped in an explainable agent that shows its reasoning, not just its verdict.</p>
+      <div class="hero-meta" role="list">
+        <div class="hero-stat" role="listitem">
+          <strong class="stat-num" data-target="89.2" data-suffix="%">0%</strong>
+          <span>test accuracy</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong class="stat-num" data-target="3" data-suffix="">0</strong>
+          <span>models compared</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong class="stat-num" data-target="9" data-suffix="">0</strong>
+          <span>features per application</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong>Rule + ML</strong>
+          <span>explainable agent</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONSOLE ===== -->
+  <section class="console" id="console" aria-labelledby="console-title">
+    <div class="wrap">
+      <p class="section-label">01 &mdash; Submit an application</p>
+      <h2 class="section-title" id="console-title">Enter applicant details</h2>
+      <p class="section-desc">Every field maps to a feature the underlying model was trained on. The result updates live as you adjust any value.</p>
+
+      <div class="console-grid">
+        <!-- LEDGER FORM -->
+        <form class="ledger" id="loanForm" aria-label="Loan application form" novalidate>
+          <div class="ledger-head">
+            <div>
+              <h2>Application Record</h2>
+              <p>Credit Risk Assessment Form</p>
+            </div>
+            <div class="ledger-id">No. 0417-A<br/>Series LR-9</div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="income">Applicant income (&#8377;/yr)</label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#8377;</span>
+                <input type="number" id="income" value="55000" step="1000" min="0" max="10000000" required />
+              </div>
+              <span class="field-hint">Annual gross income</span>
+            </div>
+            <div class="field">
+              <label for="coincome">Co-applicant income (&#8377;/yr)</label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#8377;</span>
+                <input type="number" id="coincome" value="10000" step="1000" min="0" max="10000000" required />
+              </div>
+              <span class="field-hint">Spouse / joint applicant</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="loanamt">Loan amount (&#8377; thousands)</label>
+              <div class="input-wrapper">
+                <span class="input-prefix" aria-hidden="true">&#8377;K</span>
+                <input type="number" id="loanamt" value="200" step="10" min="10" max="5000" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="dependents">Dependents</label>
+              <div class="select-wrapper">
+                <select id="dependents">
+                  <option value="0">0 dependents</option>
+                  <option value="1" selected>1 dependent</option>
+                  <option value="2">2 dependents</option>
+                  <option value="3">3+ dependents</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">&#9660;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field-slider">
+            <label for="termRange">
+              Loan term &mdash;
+              <span id="termValue" class="slider-val">360</span> months
+              (<span id="termYears" class="slider-val">30</span> yrs)
+            </label>
+            <input type="range" id="termRange" min="6" max="480" step="6" value="360" />
+            <div class="slider-scale"><span>6 mo</span><span>480 mo</span></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="education">Education level</label>
+              <div class="select-wrapper">
+                <select id="education">
+                  <option value="High School">High school</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Graduate" selected>Graduate</option>
+                  <option value="Post Graduate">Post graduate</option>
+                </select>
+                <span class="select-arrow" aria-hidden="true">&#9660;</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>Credit history</label>
+              <div class="toggle-row" data-group="credit" role="group">
+                <button type="button" class="active" data-value="1">&#10003; Good</button>
+                <button type="button" data-value="0">&#10007; Poor</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>Self&#8209;employed</label>
+              <div class="toggle-row" data-group="employed" role="group">
+                <button type="button" data-value="Yes">Yes</button>
+                <button type="button" class="active" data-value="No">No</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Married</label>
+              <div class="toggle-row" data-group="married" role="group">
+                <button type="button" class="active" data-value="Yes">Yes</button>
+                <button type="button" data-value="No">No</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live prediction preview -->
+          <div class="live-preview" id="livePreview" aria-live="polite">
+            <div class="live-label">&#9679; Live prediction</div>
+            <div class="live-bar-wrap">
+              <div class="live-bar" id="liveBar"></div>
+              <div class="live-threshold"></div>
+            </div>
+            <div class="live-prob" id="liveProb">—</div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Run assessment</span>
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <!-- RESULT CARD -->
+        <div class="card result-card" id="resultCard" aria-live="polite">
+          <div class="result-top">
+            <p class="section-label">02 &mdash; Model output</p>
+            <span class="result-status" id="resultStatus">
+              <span class="status-dot idle"></span>
+              Awaiting submission
+            </span>
+          </div>
+
+          <div class="stamp-zone" id="stampZone">
+            <div class="stamp-placeholder">
+              <div class="placeholder-icon" aria-hidden="true">&#128203;</div>
+              <p>Submit the application record to see the model's decision and confidence stamped here.</p>
+            </div>
+          </div>
+
+          <div id="confidenceBlock" style="display:none;">
+            <div class="confidence-line">Approval probability &mdash; <b id="probValue">0%</b></div>
+            <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="meter-fill" id="meterFill"></div>
+              <div class="meter-threshold" title="50% decision threshold"></div>
+            </div>
+            <div class="meter-labels" aria-hidden="true">
+              <span>Reject zone</span>
+              <span>Threshold</span>
+              <span>Approve zone</span>
+            </div>
+          </div>
+
+          <div class="factors" id="factorsBlock" style="display:none;">
+            <h3>Contributing factors</h3>
+            <div id="factorsList" role="list"></div>
+          </div>
+
+          <div class="result-footer" id="resultFooter" style="display:none;">
+            <button class="reset-btn" id="resetBtn" type="button">&#8635; Reset form</button>
+            <button class="export-btn" id="exportBtn" type="button">&#8853; Copy result</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AGENT ===== -->
+  <section class="agent" id="agent" aria-labelledby="agent-title">
+    <div class="wrap">
+      <p class="section-label">03 &mdash; Explainable agent</p>
+      <h2 class="section-title" id="agent-title">Ask the agent</h2>
+      <p class="section-desc">A lightweight rule-based agent that reasons over the model's own feature weights and the current application &mdash; not a scripted FAQ.</p>
+
+      <div class="card agent-card">
+        <div class="agent-head">
+          <div class="agent-avatar" aria-hidden="true">
+            <div class="agent-dot"></div>
+          </div>
+          <div>
+            <h3>Ledger Agent</h3>
+            <p>Reasoning from the active application record above</p>
+          </div>
+          <div class="agent-online">
+            <span class="online-pulse"></span>
+            <span>Online</span>
+          </div>
+        </div>
+
+        <div class="chat-window" id="chatWindow" role="log" aria-live="polite">
+          <div class="msg agent">
+            <span class="msg-icon" aria-hidden="true">&#129302;</span>
+            <span>Ask me why an application was approved or rejected, what factors matter most, or how to improve approval odds.</span>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="e.g. Why was this rejected?" autocomplete="off" />
+          <button id="chatSend" type="button">
+            <span>Ask</span>
+            <span class="send-icon" aria-hidden="true">&#8593;</span>
+          </button>
+        </div>
+        <div class="suggestions" role="group" aria-label="Suggested questions">
+          <button type="button" data-q="Will this applicant be approved?" id="suggest-1">Will this applicant be approved?</button>
+          <button type="button" data-q="What factors matter most?" id="suggest-2">What factors matter most?</button>
+          <button type="button" data-q="How can I improve my chances?" id="suggest-3">How can I improve my chances?</button>
+          <button type="button" data-q="What if my income was 100000?" id="suggest-4">What if income was &#8377;1,00,000?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="section-label">How it works</p>
+      <h2 class="section-title" id="about-title">From ledger to logic</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="num" aria-hidden="true">01</div>
+          <div class="about-icon" aria-hidden="true">&#9881;</div>
+          <h4>Train &amp; compare</h4>
+          <p>Logistic Regression, Random Forest and Gradient Boosting are cross-validated on applicant records; the strongest performer is kept.</p>
+        </div>
+        <div class="about-card">
+          <div class="num" aria-hidden="true">02</div>
+          <div class="about-icon" aria-hidden="true">&#128270;</div>
+          <h4>Explain, don't just predict</h4>
+          <p>Feature importances from the trained model surface which inputs &mdash; credit history, income, loan size &mdash; actually drove the decision.</p>
+        </div>
+        <div class="about-card">
+          <div class="num" aria-hidden="true">03</div>
+          <div class="about-icon" aria-hidden="true">&#128172;</div>
+          <h4>Reason in conversation</h4>
+          <p>The agent above answers follow-up questions using those same live weights, so its explanations stay grounded in the model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div class="brand-mark small" aria-hidden="true">L</div>
+      <span>Ledger</span>
+    </div>
+    <p>A credit risk classifier built for a summer internship review. <span>Model logic mirrors a scikit-learn pipeline.</span></p>
+    <p class="footer-note">Results are for demonstration only and do not constitute financial advice.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
